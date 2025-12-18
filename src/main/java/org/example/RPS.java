@@ -28,13 +28,22 @@ public class RPS {
    public static int calculateTotalScore(String[] strategyGuide) {
       int totalScore = 0;
       for (String round : strategyGuide) {
-         if (round.trim().isEmpty()) continue;
-         String[] parts = round.split(" ");
+         if (round == null || round.trim().isEmpty()) continue;
+         String[] parts = round.split("\\s+");
+
+         if (parts.length != 2) continue;
+
          char opp = parts[0].charAt(0);
          char user = parts[1].charAt(0);
 
-         int roundScore = shapeScore.get(user) + outcomeScore.get("" + opp + user);
-         totalScore += roundScore;
+         Integer shpScore = shapeScore.get(user);
+         Integer outScore = outcomeScore.get("" + opp + user);
+
+         if (shpScore == null || outScore == null){
+            throw new IllegalArgumentException("Invalid input on line: " + round);
+         }
+
+         totalScore += shpScore + outScore;
       }
       return totalScore;
    }
